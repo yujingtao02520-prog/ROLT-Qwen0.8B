@@ -1,0 +1,610 @@
+{
+  "model": "outputs/libero_0.8b_3000steps/checkpoint-1000",
+  "suites": {
+    "libero_spatial": {
+      "success": 1,
+      "total": 4,
+      "success_rate": 0.25
+    },
+    "libero_object": {
+      "success": 4,
+      "total": 4,
+      "success_rate": 1.0
+    },
+    "libero_goal": {
+      "success": 4,
+      "total": 4,
+      "success_rate": 1.0
+    },
+    "libero_10": {
+      "success": 4,
+      "total": 4,
+      "success_rate": 1.0
+    }
+  },
+  "episodes": [
+    {
+      "suite": "libero_spatial",
+      "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "episode": 0,
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "success": false,
+      "motion_steps": 220,
+      "hold_steps": 0,
+      "video": "libero_spatial__pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate__ep0_FAIL.mp4",
+      "sample_plans": [
+        {
+          "step": 0,
+          "ahead": false,
+          "prefix": "",
+          "text": "open; 3 52 52 21 0 0 0; 5 276 180 50 0 0 0"
+        },
+        {
+          "step": 5,
+          "ahead": true,
+          "prefix": "open; 3 134 77 17 0 0 0",
+          "text": "open; 3 134 77 17 0 0 0; 5 368 210 18 0 0 0"
+        },
+        {
+          "step": 10,
+          "ahead": true,
+          "prefix": "open; 3 140 80 1 0 0 0",
+          "text": "open; 3 140 80 1 0 0 0; 5 375 179 -27 0 0 0"
+        },
+        {
+          "step": 15,
+          "ahead": true,
+          "prefix": "open; 3 141 59 -17 0 0 0",
+          "text": "open; 3 141 59 -17 0 0 0; 5 360 111 -136 0 0 -1"
+        }
+      ]
+    },
+    {
+      "suite": "libero_spatial",
+      "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "episode": 1,
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "success": true,
+      "motion_steps": 80,
+      "hold_steps": 0,
+      "video": null,
+      "sample_plans": [
+        {
+          "step": 0,
+          "ahead": false,
+          "prefix": "",
+          "text": "open; 3 57 50 20 0 0 0; 5 280 170 38 0 0 0"
+        },
+        {
+          "step": 5,
+          "ahead": true,
+          "prefix": "open; 3 134 72 11 0 0 0",
+          "text": "open; 3 134 72 11 0 0 0; 5 368 198 11 0 0 0"
+        },
+        {
+          "step": 10,
+          "ahead": true,
+          "prefix": "open; 3 140 76 0 0 0 0",
+          "text": "open; 3 140 76 0 0 0 0; 5 375 181 -25 0 0 0"
+        },
+        {
+          "step": 15,
+          "ahead": true,
+          "prefix": "open; 3 141 63 -15 0 0 0",
+          "text": "open; 3 141 63 -15 0 0 0; 2 222 92 -65 0 -1 0; 3 298 110 -196 4 -10 0"
+        }
+      ]
+    },
+    {
+      "suite": "libero_spatial",
+      "task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+      "episode": 0,
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "success": false,
+      "motion_steps": 220,
+      "hold_steps": 0,
+      "video": "libero_spatial__pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate__ep0_FAIL.mp4",
+      "sample_plans": [
+        {
+          "step": 0,
+          "ahead": false,
+          "prefix": "",
+          "text": "open; 3 0 57 0 0 -1 0; 5 0 245 0 0 -6 0"
+        },
+        {
+          "step": 5,
+          "ahead": true,
+          "prefix": "open; 3 0 113 0 0 -3 0",
+          "text": "open; 3 0 113 0 0 -3 0; 5 0 315 0 0 -10 0"
+        },
+        {
+          "step": 10,
+          "ahead": true,
+          "prefix": "open; 3 0 121 0 0 -4 0",
+          "text": "open; 3 0 121 0 0 -4 0; 5 0 325 0 0 -11 0"
+        },
+        {
+          "step": 15,
+          "ahead": true,
+          "prefix": "open; 3 0 122 0 0 -4 0",
+          "text": "open; 3 0 122 0 0 -4 0; 5 1 330 -1 0 -11 0"
+        }
+      ]
+    },
+    {
+      "suite": "libero_spatial",
+      "task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+      "episode": 1,
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "success": false,
+      "motion_steps": 220,
+      "hold_steps": 0,
+      "video": null,
+      "sample_plans": [
+        {
+          "step": 0,
+          "ahead": false,
+          "prefix": "",
+          "text": "open; 3 0 59 0 0 -1 0; 5 0 252 0 0 -6 0"
+        },
+        {
+          "step": 5,
+          "ahead": true,
+          "prefix": "open; 3 0 116 0 0 -3 0",
+          "text": "open; 3 0 116 0 0 -3 0; 5 0 322 0 0 -10 0"
+        },
+        {
+          "step": 10,
+          "ahead": true,
+          "prefix": "open; 3 0 124 0 0 -4 0",
+          "text": "open; 3 0 124 0 0 -4 0; 5 0 333 0 0 -11 0"
+        },
+        {
+          "step": 15,
+          "ahead": true,
+          "prefix": "open; 3 0 125 0 0 -4 0",
+          "text": "open; 3 0 125 0 0 -4 0; 5 1 335 -1 0 -11 0"
+        }
+      ]
+    },
+    {
+      "suite": "libero_object",
+      "task": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "episode": 0,
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "success": true,
+      "motion_steps": 145,
+      "hold_steps": 0,
+      "video": "libero_object__pick_up_the_alphabet_soup_and_place_it_in_the_basket__ep0_OK.mp4",
+      "sample_plans": [
+        {
+          "step": 0,
+          "ahead": false,
+          "prefix": "",
+          "text": "open; 4 38 -52 1 0 1 0; 4 89 -170 1 0 1 0"
+        },
+        {
+          "step": 5,
+          "ahead": true,
+          "prefix": "open; 3 38 -88 0 0 0 0",
+          "text": "open; 3 38 -88 0 0 0 0; 5 102 -280 0 0 0 0"
+        },
+        {
+          "step": 10,
+          "ahead": true,
+          "prefix": "open; 3 38 -115 0 0 0 0",
+          "text": "open; 3 38 -115 0 0 0 0; 5 100 -338 0 0 0 0"
+        },
+        {
+          "step": 15,
+          "ahead": true,
+          "prefix": "open; 3 37 -134 0 0 0 0",
+          "text": "open; 3 37 -134 0 0 0 0; 5 100 -329 -1 0 0 0"
+        }
+      ]
+    },
+    {
+      "suite": "libero_object",
+      "task": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "episode": 1,
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "success": true,
+      "motion_steps": 137,
+      "hold_steps": 0,
+      "video": null,
+      "sample_plans": [
+        {
+          "step": 0,
+          "ahead": false,
+          "prefix": "",
+          "text": "open; 4 27 -29 1 -1 0 0; 4 72 -128 1 -1 0 0"
+        },
+        {
+          "step": 5,
+          "ahead": true,
+          "prefix": "open; 3 34 -74 0 0 0 0",
+          "text": "open; 3 34 -74 0 0 0 0; 5 100 -257 0 0 0 0"
+        },
+        {
+          "step": 10,
+          "ahead": true,
+          "prefix": "open; 3 40 -110 0 0 0 0",
+          "text": "open; 3 40 -110 0 0 0 0; 5 100 -318 0 0 0 0"
+        },
+        {
+          "step": 15,
+          "ahead": true,
+          "prefix": "open; 3 36 -125 0 0 0 0",
+          "text": "open; 3 36 -125 0 0 0 0; 5 89 -318 -1 0 0 0"
+        }
+      ]
+    },
+    {
+      "suite": "libero_object",
+      "task": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+      "episode": 0,
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "success": true,
+      "motion_steps": 134,
+      "hold_steps": 0,
+      "video": "libero_object__pick_up_the_cream_cheese_and_place_it_in_the_basket__ep0_OK.mp4",
+      "sample_plans": [
+        {
+          "step": 0,
+          "ahead": false,
+          "prefix": "",
+          "text": "open; 4 100 -18 -1 -1 0 -1; 4 257 -74 -1 -1 0 -3"
+        },
+        {
+          "step": 5,
+          "ahead": true,
+          "prefix": "open; 3 118 -42 0 0 0 -1",
+          "text": "open; 3 118 -42 0 0 0 -1; 5 347 -123 0 0 0 -1"
+        },
+        {
+          "step": 10,
+          "ahead": true,
+          "prefix": "open; 3 137 -49 0 0 0 0",
+          "text": "open; 3 137 -49 0 0 0 0; 5 357 -147 -1 0 0 -1"
+        },
+        {
+          "step": 15,
+          "ahead": true,
+          "prefix": "open; 3 132 -59 -1 0 0 -1",
+          "text": "open; 3 132 -59 -1 0 0 -1; 5 307 -157 -35 0 0 -4"
+        }
+      ]
+    },
+    {
+      "suite": "libero_object",
+      "task": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+      "episode": 1,
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "success": true,
+      "motion_steps": 130,
+      "hold_steps": 0,
+      "video": null,
+      "sample_plans": [
+        {
+          "step": 0,
+          "ahead": false,
+          "prefix": "",
+          "text": "open; 4 50 -1 -1 -1 0 -1; 4 175 -40 -1 -1 0 -4"
+        },
+        {
+          "step": 5,
+          "ahead": true,
+          "prefix": "open; 3 94 -29 0 0 0 -2",
+          "text": "open; 3 94 -29 0 0 0 -2; 5 301 -110 0 0 0 -6"
+        },
+        {
+          "step": 10,
+          "ahead": true,
+          "prefix": "open; 3 124 -49 0 0 0 -2",
+          "text": "open; 3 124 -49 0 0 0 -2; 5 328 -151 -1 0 0 -5"
+        },
+        {
+          "step": 15,
+          "ahead": true,
+          "prefix": "open; 3 122 -61 -1 0 0 -2",
+          "text": "open; 3 122 -61 -1 0 0 -2; 5 298 -180 -25 0 0 -6"
+        }
+      ]
+    },
+    {
+      "suite": "libero_goal",
+      "task": "open_the_middle_drawer_of_the_cabinet",
+      "episode": 0,
+      "instruction": "open the middle drawer of the cabinet",
+      "success": true,
+      "motion_steps": 128,
+      "hold_steps": 0,
+      "video": "libero_goal__open_the_middle_drawer_of_the_cabinet__ep0_OK.mp4",
+      "sample_plans": [
+        {
+          "step": 0,
+          "ahead": false,
+          "prefix": "",
+          "text": "open; 8 205 -1 0 -12 10 30"
+        },
+        {
+          "step": 5,
+          "ahead": true,
+          "prefix": "open; 3 77 0 0 -5 4 11",
+          "text": "open; 3 77 0 0 -5 4 11; 5 190 0 -1 -17 10 38"
+        },
+        {
+          "step": 10,
+          "ahead": true,
+          "prefix": "open; 3 68 0 -1 -7 4 16",
+          "text": "open; 3 68 0 -1 -7 4 16; 5 163 0 -18 -21 12 45"
+        },
+        {
+          "step": 15,
+          "ahead": true,
+          "prefix": "open; 3 57 0 -10 -8 5 17",
+          "text": "open; 3 57 0 -10 -8 5 17; 5 138 0 -36 -22 21 46"
+        }
+      ]
+    },
+    {
+      "suite": "libero_goal",
+      "task": "open_the_middle_drawer_of_the_cabinet",
+      "episode": 1,
+      "instruction": "open the middle drawer of the cabinet",
+      "success": true,
+      "motion_steps": 141,
+      "hold_steps": 0,
+      "video": null,
+      "sample_plans": [
+        {
+          "step": 0,
+          "ahead": false,
+          "prefix": "",
+          "text": "open; 8 204 -10 0 -11 1 35"
+        },
+        {
+          "step": 5,
+          "ahead": true,
+          "prefix": "open; 3 76 -4 0 -4 0 13",
+          "text": "open; 3 76 -4 0 -4 0 13; 5 189 -10 -1 -15 0 39"
+        },
+        {
+          "step": 10,
+          "ahead": true,
+          "prefix": "open; 3 68 -4 -1 -7 0 16",
+          "text": "open; 3 68 -4 -1 -7 0 16; 5 153 -10 -20 -22 1 46"
+        },
+        {
+          "step": 15,
+          "ahead": true,
+          "prefix": "open; 3 51 -4 -11 -9 0 18",
+          "text": "open; 3 51 -4 -11 -9 0 18; 5 123 -18 -46 -24 1 52"
+        }
+      ]
+    },
+    {
+      "suite": "libero_goal",
+      "task": "put_the_bowl_on_the_stove",
+      "episode": 0,
+      "instruction": "put the bowl on the stove",
+      "success": true,
+      "motion_steps": 85,
+      "hold_steps": 0,
+      "video": "libero_goal__put_the_bowl_on_the_stove__ep0_OK.mp4",
+      "sample_plans": [
+        {
+          "step": 0,
+          "ahead": false,
+          "prefix": "",
+          "text": "open; 8 302 125 -1 -10 0 -1"
+        },
+        {
+          "step": 5,
+          "ahead": true,
+          "prefix": "open; 3 113 47 0 -4 0 0",
+          "text": "open; 3 113 47 0 -4 0 0; 5 310 117 -18 -10 0 0"
+        },
+        {
+          "step": 10,
+          "ahead": true,
+          "prefix": "open; 3 118 42 -11 -4 0 0",
+          "text": "open; 3 118 42 -11 -4 0 0; 5 220 50 -127 -4 0 0"
+        },
+        {
+          "step": 15,
+          "ahead": true,
+          "prefix": "open; 3 61 5 -70 0 0 0",
+          "text": "open; 3 61 5 -70 0 0 0; 5 61 5 -298 0 -1 0"
+        }
+      ]
+    },
+    {
+      "suite": "libero_goal",
+      "task": "put_the_bowl_on_the_stove",
+      "episode": 1,
+      "instruction": "put the bowl on the stove",
+      "success": true,
+      "motion_steps": 93,
+      "hold_steps": 0,
+      "video": null,
+      "sample_plans": [
+        {
+          "step": 0,
+          "ahead": false,
+          "prefix": "",
+          "text": "open; 3 59 27 0 0 0 -1; 5 260 106 -1 -1 0 -1"
+        },
+        {
+          "step": 5,
+          "ahead": true,
+          "prefix": "open; 3 121 47 -1 -1 0 0",
+          "text": "open; 3 121 47 -1 -1 0 0; 5 340 80 -57 -2 0 -1"
+        },
+        {
+          "step": 10,
+          "ahead": true,
+          "prefix": "open; 3 131 20 -34 -1 0 -1",
+          "text": "open; 3 131 20 -34 -1 0 -1; 5 300 20 -157 -1 0 -1"
+        },
+        {
+          "step": 15,
+          "ahead": true,
+          "prefix": "open; 3 101 0 -74 0 0 0",
+          "text": "open; 3 101 0 -74 0 0 0; 5 125 0 -280 0 -1 0"
+        }
+      ]
+    },
+    {
+      "suite": "libero_10",
+      "task": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+      "episode": 0,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "success": true,
+      "motion_steps": 268,
+      "hold_steps": 0,
+      "video": "libero_10__LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket__ep0_OK.mp4",
+      "sample_plans": [
+        {
+          "step": 0,
+          "ahead": false,
+          "prefix": "",
+          "text": "open; 8 1 -205 -1 0 0 0"
+        },
+        {
+          "step": 5,
+          "ahead": true,
+          "prefix": "open; 3 0 -77 0 0 0 0",
+          "text": "open; 3 0 -77 0 0 0 0; 5 0 -215 -1 0 0 0"
+        },
+        {
+          "step": 10,
+          "ahead": true,
+          "prefix": "open; 3 0 -83 -1 0 0 0",
+          "text": "open; 3 0 -83 -1 0 0 0; 5 0 -189 -46 0 -1 0"
+        },
+        {
+          "step": 15,
+          "ahead": true,
+          "prefix": "open; 3 0 -64 -27 0 -1 0",
+          "text": "open; 3 0 -64 -27 0 -1 0; 5 0 -106 -119 0 -6 0"
+        }
+      ]
+    },
+    {
+      "suite": "libero_10",
+      "task": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+      "episode": 1,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "success": true,
+      "motion_steps": 477,
+      "hold_steps": 0,
+      "video": null,
+      "sample_plans": [
+        {
+          "step": 0,
+          "ahead": false,
+          "prefix": "",
+          "text": "open; 8 1 -205 -1 0 0 0"
+        },
+        {
+          "step": 5,
+          "ahead": true,
+          "prefix": "open; 3 0 -77 0 0 0 0",
+          "text": "open; 3 0 -77 0 0 0 0; 5 0 -212 -1 0 0 0"
+        },
+        {
+          "step": 10,
+          "ahead": true,
+          "prefix": "open; 3 0 -81 -1 0 0 0",
+          "text": "open; 3 0 -81 -1 0 0 0; 5 0 -188 -42 0 -1 0"
+        },
+        {
+          "step": 15,
+          "ahead": true,
+          "prefix": "open; 3 0 -64 -25 0 -1 0",
+          "text": "open; 3 0 -64 -25 0 -1 0; 5 0 -115 -106 0 -6 0"
+        }
+      ]
+    },
+    {
+      "suite": "libero_10",
+      "task": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+      "episode": 0,
+      "instruction": "put both the cream cheese box and the butter in the basket",
+      "success": true,
+      "motion_steps": 251,
+      "hold_steps": 0,
+      "video": "libero_10__LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket__ep0_OK.mp4",
+      "sample_plans": [
+        {
+          "step": 0,
+          "ahead": false,
+          "prefix": "",
+          "text": "open; 8 187 -205 0 0 0 0"
+        },
+        {
+          "step": 5,
+          "ahead": true,
+          "prefix": "open; 3 70 -77 0 0 0 0",
+          "text": "open; 3 70 -77 0 0 0 0; 5 200 -231 -1 0 0 0"
+        },
+        {
+          "step": 10,
+          "ahead": true,
+          "prefix": "open; 3 78 -92 -1 0 0 0",
+          "text": "open; 3 78 -92 -1 0 0 0; 5 225 -238 -40 0 0 -1"
+        },
+        {
+          "step": 15,
+          "ahead": true,
+          "prefix": "open; 3 88 -88 -23 0 0 -1",
+          "text": "open; 3 88 -88 -23 0 0 -1; 5 247 -151 -100 0 0 -1"
+        }
+      ]
+    },
+    {
+      "suite": "libero_10",
+      "task": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+      "episode": 1,
+      "instruction": "put both the cream cheese box and the butter in the basket",
+      "success": true,
+      "motion_steps": 264,
+      "hold_steps": 0,
+      "video": null,
+      "sample_plans": [
+        {
+          "step": 0,
+          "ahead": false,
+          "prefix": "",
+          "text": "open; 8 204 -205 0 0 0 -10"
+        },
+        {
+          "step": 5,
+          "ahead": true,
+          "prefix": "open; 3 76 -77 0 0 0 -4",
+          "text": "open; 3 76 -77 0 0 0 -4; 5 212 -220 -1 0 0 -10"
+        },
+        {
+          "step": 10,
+          "ahead": true,
+          "prefix": "open; 3 82 -86 -1 0 0 -4",
+          "text": "open; 3 82 -86 -1 0 0 -4; 5 222 -238 -28 0 0 -10"
+        },
+        {
+          "step": 15,
+          "ahead": true,
+          "prefix": "open; 3 84 -91 -16 0 0 -4",
+          "text": "open; 3 84 -91 -16 0 0 -4; 5 222 -205 -88 0 0 -11"
+        }
+      ]
+    }
+  ],
+  "overall": {
+    "success": 13,
+    "total": 16,
+    "success_rate": 0.8125
+  },
+  "timings_count": 749,
+  "latency_median_ms": 269.8
+}

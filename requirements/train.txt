@@ -1,0 +1,19 @@
+# Training (Python 3.10); single GPU
+torch==2.11.0
+torchvision==0.26.0
+transformers==5.18.0
+trl==0.29.1
+accelerate==1.5.2
+datasets==3.6.0
+safetensors==0.8.0
+numpy==1.26.4
+scipy==1.15.3
+einops==0.8.2
+pandas==2.3.3
+pillow
+tensorboard
+# LIBERO data reader
+lerobot==0.3.3
+flash-linear-attention==0.6.2
+av==17.1.0
+pyyaml

@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.safetensors
+*.bin
+*.pt
+.env*
+envs/
+data/
+third_party/
+outputs/libero_*/
+**/checkpoint-*/
+*.log
+*.part
+scripts/stage_video.py
+outputs/stages/lock
+outputs/stages/original.jsonl
+outputs/stages/*/progress.json
