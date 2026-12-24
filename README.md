@@ -1,5 +1,7 @@
 # RoLT · Qwen3.5-0.8B on LIBERO
 
+**简体中文** · [English](README.en.md)
+
 单张 RTX 5090 上的机器人动作文本训练与闭环仿真。基于 [facebookresearch/RoLT](https://github.com/facebookresearch/RoLT/tree/d1e69f532764aaa372182d382e853433179c7203) 的 LIBERO 代码，增加单卡训练监控、HF 推理、录像与交互报告。沿用 [上游许可证](LICENSE)。
 
 ## 训练与评测快照
