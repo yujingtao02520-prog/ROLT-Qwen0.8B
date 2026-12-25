@@ -1,4 +1,8 @@
-"""Verify the archived LIBERO scores using only the Python standard library."""
+"""Verify the archived LIBERO scores using only the Python standard library.
+
+Usage:
+    python validation/verify.py [path/to/episodes.csv]
+"""
 import csv
 import sys
 from collections import Counter

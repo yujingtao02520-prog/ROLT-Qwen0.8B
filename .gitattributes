@@ -1,2 +1,2 @@
 *.sh text eol=lf
-validation/*.html linguist-documentation
+*.html linguist-documentation linguist-detectable=false
