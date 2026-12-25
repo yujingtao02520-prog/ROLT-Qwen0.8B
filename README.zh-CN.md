@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  我试着用单张 RTX 5090 复现训练了 <a href="https://github.com/facebookresearch/RoLT">RoLT</a> 的 LIBERO 分支（Qwen3.5-0.8B），结果令人惊讶——2000 步和 3000 步模型在全部四个 LIBERO 套件上均达到了 <strong>390 / 400 局（97.5%）</strong> 的闭环成功率。
+</p>
+
+<p align="center">
   <img src="docs/media/rollouts.gif" width="800" height="390" alt="2000 步模型在 LIBERO 上的三段成功回放（2 倍速）">
   <br><sub>2000 步模型 · 三段成功回放 · 2 倍速</sub>
 </p>

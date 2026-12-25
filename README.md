@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  I tried training the LIBERO branch of <a href="https://github.com/facebookresearch/RoLT">RoLT</a> (Qwen3.5-0.8B) on a single RTX 5090, and the results were genuinely surprising — both the 2,000-step and 3,000-step checkpoints solved <strong>390 / 400 trials (97.5%)</strong> across all four LIBERO suites.
+</p>
+
+<p align="center">
   <img src="docs/media/rollouts.gif" width="800" height="390" alt="Three LIBERO simulations using the 2K checkpoint at 2× speed">
   <br><sub>Step 2,000 · Three selected successes · 2× playback</sub>
 </p>
