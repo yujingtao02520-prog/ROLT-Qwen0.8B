@@ -1,23 +1,37 @@
-# RoLT · Qwen3.5-0.8B on LIBERO
+<h1 align="center">RoLT · Qwen3.5-0.8B on LIBERO</h1>
 
-**简体中文** · [English](README.en.md)
+<p align="center">
+  <a href="README.en.md">English</a> · <a href="README.md">简体中文</a> · <a href="validation/README.md">Validation report</a> · <a href="validation/episodes.csv">Episode data</a> · <a href="https://arxiv.org/abs/2612.30082">Paper</a>
+</p>
 
-单张 RTX 5090 上的机器人动作文本训练与闭环仿真。基于 [facebookresearch/RoLT](https://github.com/facebookresearch/RoLT/tree/d1e69f532764aaa372182d382e853433179c7203) 的 LIBERO 代码，增加单卡训练监控、HF 推理、录像与交互报告。沿用 [上游许可证](LICENSE)。
+<p align="center">
+  <img src="docs/media/rollouts.gif" width="960" alt="Three successful LIBERO simulations showing the robot loading a microwave, placing a moka pot on a stove and sorting two mugs">
+</p>
 
-## 训练与评测快照
+<p align="center"><sub>2000 步模型的三个成功案例 · LIBERO-Long · 初态 0 · 两倍速回放</sub></p>
 
-主线计划训练 3000 步，全局批次 384（8 × 48），每 500 步保存权重。首次运行在 2112 步中断，从 2000 步的权重恢复，优化器动量重置。归档指标含中断前记录，报告按续训分支绘图。尚无最终模型，仓库不含数据集和权重。
+**单张 RTX 5090 训练，2000 步和 3000 步模型均完成 390/400 局（97.5%）。** 两版有 14 局结果不同。3000 步模型在长程任务中多成功 4 局，空间和目标任务各少成功 2 局。
 
-| 主线检查点 | 成功 / 总数 | 成功率 |
-|---:|---:|---:|
-| 500 | 1 / 16 | 6.25% |
-| 1000 | 13 / 16 | 81.25% |
-| 1500 | 16 / 16 | 100% |
-| 2000 | 16 / 16 | 100% |
+本项目独立复现 [Cai 等人的 RoLT](https://github.com/facebookresearch/RoLT/tree/d1e69f532764aaa372182d382e853433179c7203)，用双视角图像和语言指令预测机械臂动作文本。训练共 3000 步，按[上游许可](LICENSE)分享代码。
 
-每次固定抽取四个套件各前两个任务、各前两个初态，提前规划 3 步，非实时执行。结果仅代表这 16 局。初版 300 步结果仅作为报告对照，未计入主线。每个任务保留初态 0 的录像。
+## 六个阶段，同一组初态
 
-## 离线报告
+![单卡训练的六个阶段，成功率从 23.75% 提高到 97.5%](docs/media/results.png)
+
+六个检查点各跑 40 个任务，每个任务使用前 10 个初态，合计 2400 局。每个检查点覆盖标准 2000 局中的 400 局，采用提前 3 步规划的非实时仿真。结果仅代表该子集。
+
+- [英文验证报告与复现命令](validation/README.md) · [下载英文交互报告](https://raw.githubusercontent.com/yujingtao02520-prog/ROLT-Qwen0.8B/main/validation/LIBERO-validation.html)（保存后用浏览器打开）
+- [逐局数据](validation/episodes.csv) · [模型文件校验值](validation/SHA256SUMS)
+
+在仓库根目录执行以下命令即可核对成绩，无需显卡或模型权重。
+
+~~~bash
+python validation/verify.py
+~~~
+
+## 早期实验与原理图解
+
+下方阶段报告归档了早期 16 局抽测，和上方每模型 400 局的对照实验分开统计。
 
 下载整个仓库并解压，在浏览器中打开 HTML。阶段报告需保留旁边的数字目录以播放视频。
 
@@ -30,7 +44,7 @@
 
 ## 运行
 
-Linux 下按 requirements 分离训练与 LIBERO 仿真环境，放在 envs/train 和 envs/libero。训练使用 Python 3.10、CUDA 12.8 版 PyTorch 2.11。仿真环境还需安装 [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO)。首次训练需要访问 Hugging Face 下载 Qwen3.5-0.8B 和 physical-intelligence/libero。
+Linux 下按 requirements 分离训练与 LIBERO 仿真环境，放在 envs/train 和 envs/libero。训练初期使用 Python 3.10、PyTorch 2.11 和 CUDA 12.8，最后 500 步升级到 PyTorch 2.14.1 和 CUDA 13.0。仿真环境还需安装 [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO)。首次训练需要访问 Hugging Face 下载 Qwen3.5-0.8B 和 physical-intelligence/libero。
 
 ~~~bash
 bash scripts/train_libero_0.8b_5090.sh 3000

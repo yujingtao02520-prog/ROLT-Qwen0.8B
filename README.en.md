@@ -1,25 +1,37 @@
-# RoLT · Qwen3.5-0.8B on LIBERO
+<h1 align="center">RoLT · Qwen3.5-0.8B on LIBERO</h1>
 
-[简体中文](README.md) · **English**
+<p align="center">
+  <a href="README.en.md">English</a> · <a href="README.md">简体中文</a> · <a href="validation/README.md">Validation report</a> · <a href="validation/episodes.csv">Episode data</a> · <a href="https://arxiv.org/abs/2612.30082">Paper</a>
+</p>
 
-This project trains Qwen3.5-0.8B to predict robot actions as text on a single RTX 5090 and evaluates the resulting policy in closed-loop LIBERO simulations. It extends the LIBERO code from [facebookresearch/RoLT](https://github.com/facebookresearch/RoLT/tree/d1e69f532764aaa372182d382e853433179c7203) with training diagnostics, Hugging Face inference, video recording, and interactive reports. The [upstream license](LICENSE) applies.
+<p align="center">
+  <img src="docs/media/rollouts.gif" width="960" alt="Three successful LIBERO simulations showing the robot loading a microwave, placing a moka pot on a stove and sorting two mugs">
+</p>
 
-## Training and evaluation snapshot
+<p align="center"><sub>Selected successes from step 2,000 · LIBERO-Long · initial state 0 · 2× playback</sub></p>
 
-The main run targets 3,000 optimizer steps with a global batch of 384 samples (8 per microbatch × 48 accumulation steps). The trainer saves weights every 500 steps. Training stopped at step 2,112 and resumed from the weights at step 2,000 with optimizer momentum reset. The archived metrics include the interrupted run. The charts follow the resumed run after step 2,000.
+**Two checkpoints solved 390 of 400 trials (97.5%) on a single RTX 5090.** At step 3,000 the robot completed four more long-horizon trials than at step 2,000, but lost two spatial and two goal trials. The two policies disagreed on 14 initial states.
 
-This snapshot predates the final model. The repository excludes datasets and model weights.
+This independent reproduction of [RoLT by Cai et al.](https://github.com/facebookresearch/RoLT/tree/d1e69f532764aaa372182d382e853433179c7203) trains Qwen3.5-0.8B to generate action plans as text from two camera views and a language instruction. The [upstream license](LICENSE) applies.
 
-| Checkpoint (step) | Successful episodes / total | Success rate |
-|---:|---:|---:|
-| 500 | 1 / 16 | 6.25% |
-| 1000 | 13 / 16 | 81.25% |
-| 1500 | 16 / 16 | 100% |
-| 2000 | 16 / 16 | 100% |
+## Six checkpoints on matched trials
 
-**These results cover 16 fixed episodes per checkpoint.** Each evaluation uses the first two tasks in each of four suites and the first two initial states per task. The policy plans three steps ahead with real-time timing disabled. The report shows the separate 300-step baseline for comparison. Videos cover initial state 0 for each task.
+![Success rose from 23.75% at step 500 to 97.5% at both steps 2,000 and 3,000](docs/media/results.png)
 
-## Offline reports
+We ran 40 tasks with the first 10 initial states per task, for 2,400 rollouts across six checkpoints. Each checkpoint covers 400 of the 2,000 standard episodes. Evaluation used three-step lookahead with real-time timing disabled.
+
+- [Validation report and reproduction commands](validation/README.md) · [Download the interactive report](https://raw.githubusercontent.com/yujingtao02520-prog/ROLT-Qwen0.8B/main/validation/LIBERO-validation.html) and open it locally.
+- [Per-episode data](validation/episodes.csv) · [Weight checksums](validation/SHA256SUMS)
+
+Verify all six scores from the repository root with Python alone.
+
+~~~bash
+python validation/verify.py
+~~~
+
+## Earlier experiments and guides
+
+The archived videos and charts below cover the original 16-episode pilot. The matched comparison above uses a separate evaluation run.
 
 Clone the repository or extract the full ZIP archive, then open the HTML files in a browser. Keep the numbered directories beside `outputs/stages/index.html` so the videos play. The interactive reports are in Chinese.
 
@@ -32,7 +44,7 @@ Clone the repository or extract the full ZIP archive, then open the HTML files i
 
 ## Running the project
 
-On Linux, use the files in `requirements/` to set up separate environments for training (`envs/train`) and simulation (`envs/libero`). The training run used Python 3.10 and PyTorch 2.11 with CUDA 12.8. Install [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) in the simulation environment. The first training run needs access to Hugging Face to download Qwen3.5-0.8B and `physical-intelligence/libero`.
+On Linux, use the files in `requirements/` to set up separate environments for training (`envs/train`) and simulation (`envs/libero`). Training started with Python 3.10 and PyTorch 2.11 with CUDA 12.8. The last 500 updates used PyTorch 2.14.1 with CUDA 13.0. Install [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) in the simulation environment. The first training run needs access to Hugging Face to download Qwen3.5-0.8B and `physical-intelligence/libero`.
 
 Run these commands from the repository root. To regenerate the report from archived metrics alone, run just the second command.
 
