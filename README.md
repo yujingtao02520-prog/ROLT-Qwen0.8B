@@ -5,25 +5,25 @@
 </p>
 
 <p align="center">
-  <a href="README.en.md">English</a> · <a href="README.md">简体中文</a> · <a href="validation/README.md">Validation report</a> · <a href="validation/episodes.csv">Episode data</a>
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="validation/README.md">Validation report</a> · <a href="validation/episodes.csv">Episode data</a>
 </p>
 
 <p align="center">
-  <img src="docs/media/rollouts.gif" width="960" alt="Three LIBERO simulations using the 2K checkpoint at 2× speed">
-  <br><sub>2000 步模型 · 三段成功回放 · 2 倍速</sub>
+  <img src="docs/media/rollouts.gif" width="800" height="390" alt="Three LIBERO simulations using the 2K checkpoint at 2× speed">
+  <br><sub>Step 2,000 · Three selected successes · 2× playback</sub>
 </p>
 
 <p align="center">
-  <a href="validation/README.md"><img src="docs/media/libero-400.png" width="960" alt="2000 步和 3000 步模型均成功 390/400 局（97.5%）"></a>
-  <br><sub>每个模型使用相同的 40 个任务 × 10 个初态，非实时仿真。</sub>
+  <a href="validation/README.md"><img src="docs/media/libero-400.png" width="800" height="457" alt="Steps 2,000 and 3,000 each solved 390/400 trials (97.5%)"></a>
+  <br><sub>Same 40 tasks × 10 initial states per checkpoint, simulated without real-time delays.</sub>
 </p>
 
 <details>
-<summary>验证成绩与复现</summary>
+<summary>Verify scores and reproduce the evaluation</summary>
 
-**2000 步和 3000 步模型均成功 390/400 局（97.5%）**
+**Steps 2,000 and 3,000 each solved 390/400 trials (97.5%)**
 
-[Validation report](validation/README.md) · [英文交互报告](validation/LIBERO-validation.html) · [模型校验值](validation/SHA256SUMS)
+[Validation report](validation/README.md) · [Interactive report](validation/LIBERO-validation.html) · [Weight checksums](validation/SHA256SUMS)
 
 ~~~bash
 python validation/verify.py
@@ -32,16 +32,18 @@ python validation/verify.py
 </details>
 
 <details>
-<summary>训练与复现</summary>
+<summary>Training and reproduction</summary>
 
-Linux 下按 `requirements/` 分离训练与 LIBERO 仿真环境，放在 `envs/train` 和 `envs/libero`。训练初期使用 Python 3.10、PyTorch 2.11 和 CUDA 12.8，最后 500 步升级到 PyTorch 2.14.1 和 CUDA 13.0。仿真环境还需安装 [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO)。首次训练需要访问 Hugging Face 下载 `Qwen/Qwen3.5-0.8B` 和 `physical-intelligence/libero`。
+On Linux, use the files in `requirements/` to set up separate environments for training (`envs/train`) and simulation (`envs/libero`). Training started with Python 3.10 and PyTorch 2.11 with CUDA 12.8. The last 500 updates used PyTorch 2.14.1 with CUDA 13.0. Install [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) in the simulation environment. The first training run needs access to Hugging Face to download `Qwen/Qwen3.5-0.8B` and `physical-intelligence/libero`.
+
+Run this command from the repository root:
 
 ~~~bash
 bash scripts/train_libero_0.8b_5090.sh 3000
 ~~~
 
-400 局对照评测的完整复现命令见 [validation/README.md](validation/README.md)。
+See [validation/README.md](validation/README.md) for the full 400-episode evaluation commands.
 
 </details>
 
-<p align="center"><sub>独立复现 <a href="https://github.com/facebookresearch/RoLT">facebookresearch/RoLT</a> · <a href="LICENSE">许可证</a></sub></p>
+<p align="center"><sub>Independent reproduction of <a href="https://github.com/facebookresearch/RoLT">facebookresearch/RoLT</a> · <a href="LICENSE">License</a></sub></p>

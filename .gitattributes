@@ -1,2 +1,2 @@
 *.sh text eol=lf
-*.mp4 binary
+validation/*.html linguist-documentation

@@ -1,6 +1,6 @@
 # LIBERO validation report
 
-[Project](../README.en.md) · [Interactive report](LIBERO-validation.html) (download and open offline) · [Episode data](episodes.csv) · [Score verifier](verify.py) · [Checkpoint hashes](SHA256SUMS)
+[Project](../README.md) · [Interactive report](LIBERO-validation.html) (download and open offline) · [Episode data](episodes.csv) · [Score verifier](verify.py) · [Checkpoint hashes](SHA256SUMS)
 
 **The 2,000-step and 3,000-step policies both solved 390 of 400 trials.** The later policy completed four more long-horizon trials, two fewer spatial trials and two fewer goal trials. Object scores remained perfect. Which checkpoint you choose depends on the tasks you care about.
 
