@@ -32,29 +32,15 @@ python validation/verify.py
 </details>
 
 <details>
-<summary>早期实验、训练与图解</summary>
+<summary>训练与复现</summary>
 
-下方阶段报告归档了早期 16 局抽测，和上方每模型 400 局的对照实验分开统计。
-
-下载整个仓库并解压，在浏览器中打开 HTML。阶段报告需保留旁边的数字目录以播放视频。
-
-- [训练曲线、分套件结果和 32 段回放](outputs/stages/index.html)
-- [全景交互报告，含 RDP 分段滑块与真实样本](docs/rolt_all_in_one.html)
-- [交互式原理图解](docs/rolt_interactive_guide.html)
-- [模型数据流](outputs/analysis/dataflow/rolt_dataflow.html)
-- [轨迹压缩误差分析](outputs/analysis/codec_libero/codec_analysis.html)
-- [原始训练指标](outputs/stages/metrics_detail.jsonl)
-
-## 运行
-
-Linux 下按 requirements 分离训练与 LIBERO 仿真环境，放在 envs/train 和 envs/libero。训练初期使用 Python 3.10、PyTorch 2.11 和 CUDA 12.8，最后 500 步升级到 PyTorch 2.14.1 和 CUDA 13.0。仿真环境还需安装 [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO)。首次训练需要访问 Hugging Face 下载 Qwen3.5-0.8B 和 physical-intelligence/libero。
+Linux 下按 `requirements/` 分离训练与 LIBERO 仿真环境，放在 `envs/train` 和 `envs/libero`。训练初期使用 Python 3.10、PyTorch 2.11 和 CUDA 12.8，最后 500 步升级到 PyTorch 2.14.1 和 CUDA 13.0。仿真环境还需安装 [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO)。首次训练需要访问 Hugging Face 下载 `Qwen/Qwen3.5-0.8B` 和 `physical-intelligence/libero`。
 
 ~~~bash
 bash scripts/train_libero_0.8b_5090.sh 3000
-python scripts/stage_report.py
 ~~~
 
-报告生成器优先读取本机训练日志，缺失时使用归档指标。scripts/stage_run.sh 会跳过已有评测摘要，发现缺少检查点时会触发续训。独立复现实验请另用干净的输出目录，避免混用归档结果。
+400 局对照评测的完整复现命令见 [validation/README.md](validation/README.md)。
 
 </details>
 

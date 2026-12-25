@@ -1,4 +1,4 @@
-# LIBERO simulator (Python 3.10); LIBERO itself comes from git (scripts/setup.sh)
+# LIBERO simulator (Python 3.10); install LIBERO separately from https://github.com/Lifelong-Robot-Learning/LIBERO
 robosuite==1.4.0
 mujoco==3.2.3
 bddl==1.0.1

@@ -32,31 +32,17 @@ python validation/verify.py
 </details>
 
 <details>
-<summary>Pilot runs, training and guides</summary>
+<summary>Training and reproduction</summary>
 
-The archived videos and charts below cover the original 16-episode pilot. The matched comparison above uses a separate evaluation run.
+On Linux, use the files in `requirements/` to set up separate environments for training (`envs/train`) and simulation (`envs/libero`). Training started with Python 3.10 and PyTorch 2.11 with CUDA 12.8. The last 500 updates used PyTorch 2.14.1 with CUDA 13.0. Install [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) in the simulation environment. The first training run needs access to Hugging Face to download `Qwen/Qwen3.5-0.8B` and `physical-intelligence/libero`.
 
-Clone the repository or extract the full ZIP archive, then open the HTML files in a browser. Keep the numbered directories beside `outputs/stages/index.html` so the videos play. The interactive reports are in Chinese.
-
-- [Training curves, results by suite, and 32 video replays](outputs/stages/index.html)
-- [Interactive overview with an RDP segmentation slider and real examples](docs/rolt_all_in_one.html)
-- [Illustrated guide to RoLT](docs/rolt_interactive_guide.html)
-- [Model data flow](outputs/analysis/dataflow/rolt_dataflow.html)
-- [Trajectory compression and reconstruction error](outputs/analysis/codec_libero/codec_analysis.html)
-- [Raw training metrics](outputs/stages/metrics_detail.jsonl)
-
-## Running the project
-
-On Linux, use the files in `requirements/` to set up separate environments for training (`envs/train`) and simulation (`envs/libero`). Training started with Python 3.10 and PyTorch 2.11 with CUDA 12.8. The last 500 updates used PyTorch 2.14.1 with CUDA 13.0. Install [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) in the simulation environment. The first training run needs access to Hugging Face to download Qwen3.5-0.8B and `physical-intelligence/libero`.
-
-Run these commands from the repository root. To regenerate the report from archived metrics alone, run just the second command.
+Run this command from the repository root:
 
 ~~~bash
 bash scripts/train_libero_0.8b_5090.sh 3000
-python scripts/stage_report.py
 ~~~
 
-The report generator reads local training logs when available and falls back to archived metrics. The evaluation script `scripts/stage_run.sh` skips checkpoints with existing evaluation summaries and resumes training if a required checkpoint is missing. Use a clean output directory for independent experiments to keep new results separate from the archive.
+See [validation/README.md](validation/README.md) for the full 400-episode evaluation commands.
 
 </details>
 

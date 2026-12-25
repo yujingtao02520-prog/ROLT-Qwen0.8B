@@ -5,7 +5,7 @@
 # This source code is licensed under the license found in the
 # LICENSE file in the root directory of this source tree.
 
-"""vLLM plan server for LIBERO evaluation behind a Unix socket; started by ``scripts/eval_libero.py``.
+"""vLLM plan server for LIBERO evaluation behind a Unix socket; started by ``scripts/eval400.py``.
 
     python scripts/serve_libero.py --model <checkpoint> --socket /tmp/rolt_libero.sock [--draft <dflash draft>]
 """

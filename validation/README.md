@@ -33,7 +33,7 @@ The policies agreed on 386 outcomes. Both succeeded on 383 and both failed on th
 | Alphabet soup and cream cheese → basket | — | 0, 9 |
 | Both moka pots → stove | 4 | 9 |
 
-The 2,500-step model solved two fewer trials than the 2,000-step model. This small difference alone cannot establish overfitting. The 16-episode pilot in the [older report](../outputs/stages/index.html) reused some of these initial states and is excluded from the counts.
+The 2,500-step model solved two fewer trials than the 2,000-step model. This small difference alone cannot establish overfitting. An earlier 16-episode pilot reused some of these initial states and is excluded from the counts.
 
 ## Check the numbers locally
 
