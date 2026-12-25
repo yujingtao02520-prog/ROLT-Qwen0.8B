@@ -1,35 +1,38 @@
 <h1 align="center">RoLT · Qwen3.5-0.8B on LIBERO</h1>
 
 <p align="center">
-  <a href="README.en.md">English</a> · <a href="README.md">简体中文</a> · <a href="validation/README.md">Validation report</a> · <a href="validation/episodes.csv">Episode data</a> · <a href="https://arxiv.org/abs/2612.30082">Paper</a>
+  <a href="https://huggingface.co/jingtaoyu/rolt-0.8b"><img src="docs/media/huggingface.svg" height="26" alt="Hugging Face · rolt-0.8b"></a>
 </p>
 
 <p align="center">
-  <img src="docs/media/rollouts.gif" width="960" alt="Three successful LIBERO simulations showing the robot loading a microwave, placing a moka pot on a stove and sorting two mugs">
+  <a href="README.en.md">English</a> · <a href="README.md">简体中文</a> · <a href="validation/README.md">Validation report</a> · <a href="validation/episodes.csv">Episode data</a>
 </p>
 
-<p align="center"><sub>Selected successes from step 2,000 · LIBERO-Long · initial state 0 · 2× playback</sub></p>
+<p align="center">
+  <img src="docs/media/rollouts.gif" width="960" alt="Three LIBERO simulations using the 2K checkpoint at 2× speed">
+  <br><sub>Step 2,000 · Three selected successes · 2× playback</sub>
+</p>
 
-**Two checkpoints solved 390 of 400 trials (97.5%) on a single RTX 5090.** At step 3,000 the robot completed four more long-horizon trials than at step 2,000, but lost two spatial and two goal trials. The two policies disagreed on 14 initial states.
+<p align="center">
+  <a href="validation/README.md"><img src="docs/media/libero-400.png" width="960" alt="Steps 2,000 and 3,000 each solved 390/400 trials (97.5%)"></a>
+  <br><sub>Same 40 tasks × 10 initial states per checkpoint, simulated without real-time delays.</sub>
+</p>
 
-This independent reproduction of [RoLT by Cai et al.](https://github.com/facebookresearch/RoLT/tree/d1e69f532764aaa372182d382e853433179c7203) trains Qwen3.5-0.8B to generate action plans as text from two camera views and a language instruction. The [upstream license](LICENSE) applies.
+<details>
+<summary>Verify scores and reproduce the evaluation</summary>
 
-## Six checkpoints on matched trials
+**Steps 2,000 and 3,000 each solved 390/400 trials (97.5%)**
 
-![Success rose from 23.75% at step 500 to 97.5% at both steps 2,000 and 3,000](docs/media/results.png)
-
-We ran 40 tasks with the first 10 initial states per task, for 2,400 rollouts across six checkpoints. Each checkpoint covers 400 of the 2,000 standard episodes. Evaluation used three-step lookahead with real-time timing disabled.
-
-- [Validation report and reproduction commands](validation/README.md) · [Download the interactive report](https://raw.githubusercontent.com/yujingtao02520-prog/ROLT-Qwen0.8B/main/validation/LIBERO-validation.html) and open it locally.
-- [Per-episode data](validation/episodes.csv) · [Weight checksums](validation/SHA256SUMS)
-
-Verify all six scores from the repository root with Python alone.
+[Validation report](validation/README.md) · [Interactive report](validation/LIBERO-validation.html) · [Weight checksums](validation/SHA256SUMS)
 
 ~~~bash
 python validation/verify.py
 ~~~
 
-## Earlier experiments and guides
+</details>
+
+<details>
+<summary>Pilot runs, training and guides</summary>
 
 The archived videos and charts below cover the original 16-episode pilot. The matched comparison above uses a separate evaluation run.
 
@@ -54,3 +57,7 @@ python scripts/stage_report.py
 ~~~
 
 The report generator reads local training logs when available and falls back to archived metrics. The evaluation script `scripts/stage_run.sh` skips checkpoints with existing evaluation summaries and resumes training if a required checkpoint is missing. Use a clean output directory for independent experiments to keep new results separate from the archive.
+
+</details>
+
+<p align="center"><sub>Independent reproduction of <a href="https://github.com/facebookresearch/RoLT">facebookresearch/RoLT</a> · <a href="LICENSE">License</a></sub></p>
